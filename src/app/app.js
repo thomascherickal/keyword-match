@@ -3,6 +3,20 @@ import { compareScreen } from './compare-screen.js';
 import { historyScreen } from './history.js';
 import { skillsScreen } from './skills.js';
 
+const FAMILIES = [
+  [/data|machine|vision|\bAI\b/i, 'Data and AI'], [/frontend|full-stack|mobile/i, 'Frontend and mobile'],
+  [/platform|reliability|devops|cloud|security/i, 'Infrastructure and security'], [/backend|embedded|QA/i, 'Backend, embedded and testing'],
+];
+const family = (role) => FAMILIES.find(([re]) => re.test(role))?.[1] ?? 'Other roles';
+const day = (s) => new Date(`${s}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+/** The Sample Data tab: every saved sample comparison, grouped by role family. */
+const sampleView = {
+  sections: [
+    { collection: 'comparisons', title: 'Comparisons', groupBy: (c) => family(c.role),
+      item: (c) => ({ title: `${c.company}, ${c.role}`, lines: [`${day(c.date)}: ${c.figure}% word match`, `Asked for: ${c.asked.join(', ')}`, `Missing: ${c.missing.join(', ')}`] }) },
+  ],
+};
+
 const common = { id: 'str', updatedAt: 'num', sample: { opt: 'bool' } };
 
 export const app = {
@@ -22,6 +36,7 @@ export const app = {
   },
   labels: { skills: 'your skills', muted: 'switched-off terms', answers: 'answers', comparisons: 'comparisons' },
   sample,
+  sampleView,
   explain: {
     what: "Keyword Match compares a job description with your resume and shows which required and preferred skills are missing. It runs entirely on your device, so your resume is never uploaded. Saved comparisons build a picture of what employers in your field keep asking for.",
     steps: [

@@ -9,6 +9,7 @@ async function tabTo(page, locator) {
 }
 
 test('paste, compare and save by keyboard, with no request made', async ({ page }) => {
+  await page.route('https://openrouter.ai/**', (r) => r.fulfill({ json: { data: [] }, headers: { 'access-control-allow-origin': '*' } })); // tabbing may pass the assistant
   await page.goto('./#/');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForLoadState('networkidle');
