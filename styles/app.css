@@ -1,0 +1,23 @@
+.pair { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; }
+.pair > * { margin: 0; min-width: 0; }
+textarea { width: 100%; resize: vertical; }
+input[type='file'] { max-width: 100%; }
+.box.job { border-top: 6px solid var(--accent); }
+.box.resume { border-top: 6px solid var(--accent2); }
+.hero { text-align: center; border-top: 6px solid var(--accent); }
+.count { margin: 0.25rem 0; color: var(--muted); }
+.count strong { display: block; font-size: 3.5rem; line-height: 1.1; color: var(--accent); }
+.group ul, .terms, .saved, .repeats { list-style: none; padding-left: 0; }
+.group.bad { border-left: 6px solid var(--bad); }
+.group.good { border-left: 6px solid var(--good); }
+.group.warn { border-left: 6px solid var(--warn); }
+.group li { border-bottom: 1px solid var(--line); padding: 0.25rem 0; overflow-wrap: anywhere; }
+.skill summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.lines { padding-left: 1.1rem; }
+mark { background: var(--accent); color: var(--on-accent); border-radius: 4px; padding: 0 0.2em; }
+.picks { display: flex; flex-wrap: wrap; gap: 0.4rem; padding-bottom: 0.5rem; }
+.picks .btn { font-size: 0.85rem; flex: 1 1 10rem; }
+.terms li, .repeats li { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+.terms li span, .repeats li span { flex: 1 1 8rem; overflow-wrap: anywhere; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 0.75rem; }
+.result { outline: none; scroll-margin-top: 1rem; }

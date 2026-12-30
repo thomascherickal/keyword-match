@@ -1,0 +1,91 @@
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { $, $$, byText, click, labelled, type, settle, start, go } from './helpers.js';
+
+afterEach(() => vi.useRealTimers());
+const toasts = () => $('.toasts').textContent;
+const file = async (input, files) => {
+  Object.defineProperty(input, 'files', { value: files, configurable: true });
+  input.dispatchEvent(new Event('change'));
+  await settle();
+};
+const job = () => labelled('Job description');
+const resume = () => labelled('Your resume');
+
+describe('compare', () => {
+  it('asks for both texts, reads files and shows the four groups', async () => {
+    await start();
+    click('Start pasting');
+    expect(document.activeElement).toBe(job());
+    click('Compare');
+    expect(toasts()).toContain('Paste both texts first.');
+    type(job(), 'Java required');
+    click('Compare');
+    const [first, second] = $$('input[type=file]');
+    await file(first, []);
+    await file(second, [{ text: async () => 'I write Java' }]);
+    expect(resume().value).toBe('I write Java');
+    click('Compare');
+    expect($('.count').textContent).toBe('100%word match');
+    expect($$('[data-group] h2').map((e) => e.textContent)).toContain('Required and found (1)');
+  });
+  it('explains a missing figure', async () => {
+    await start();
+    type(job(), 'We like people');
+    type(resume(), 'me');
+    click('Compare');
+    expect($('.hero').textContent).toContain('No figure');
+  });
+  it('remembers the resume only when asked', async () => {
+    const ctx = await start();
+    type(resume(), 'secret');
+    await settle();
+    expect(ctx.store.data.settings.resume).toBe('');
+    const box = $('label.check input');
+    box.click();
+    await settle();
+    expect(ctx.store.data.settings.resume).toBe('secret');
+    type(resume(), 'newer');
+    await settle();
+    expect(ctx.store.data.settings.resume).toBe('newer');
+    ctx.draft = null;
+    ctx.rerender();
+    expect(resume().value).toBe('newer');
+    $('label.check input').click();
+    await settle();
+    expect(ctx.store.data.settings.resume).toBe('');
+  });
+  it('shows evidence, takes answers, builds the gap list and switches a match off', async () => {
+    const ctx = await start('', { sample: true });
+    const skill = () => $$('.skill').find((d) => d.querySelector('summary').textContent === 'Kubernetes');
+    expect(skill().querySelector('mark').textContent).toBe('Kubernetes');
+    skill().open = true;
+    skill().dispatchEvent(new Event('toggle'));
+    const pick = (text) => [...skill().parentElement.querySelectorAll('.picks button')].find((b) => b.textContent.startsWith(text)).click();
+    pick('I am learning');
+    await settle();
+    expect(skill().open).toBe(true);
+    expect($('main').textContent).toContain('On your gap list: Kubernetes.');
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:x');
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const save = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    click('Download CSV for Gap Drill');
+    expect(save).toHaveBeenCalled();
+    click('Copy the gap list');
+    await settle();
+    expect(toasts()).toContain('Copying is blocked');
+    vi.stubGlobal('navigator', { clipboard: { writeText: async () => {} } });
+    click('Copy the gap list');
+    await settle();
+    expect(toasts()).toContain('Gap list copied.');
+    vi.unstubAllGlobals();
+    pick('I have this');
+    await settle();
+    expect($('fieldset legend').textContent).toBe('Kubernetes');
+    skill().open = false;
+    skill().dispatchEvent(new Event('toggle'));
+    skill().querySelector('button').click();
+    await settle();
+    expect(skill()).toBeUndefined();
+    expect(ctx.store.data.muted[0]).toMatchObject({ name: 'Kubernetes', kind: 'off' });
+  });
+});
