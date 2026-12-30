@@ -22,6 +22,20 @@ export const app = {
   },
   labels: { skills: 'your skills', muted: 'switched-off terms', answers: 'answers', comparisons: 'comparisons' },
   sample,
+  ai: {
+    queries: [
+      "Which required skills from this job are missing from my resume?",
+      "Rewrite one resume bullet to show a missing skill honestly.",
+      "Which of my skills match this job best, and how should I lead with them?",
+      "Explain the difference between required and preferred skills in a posting.",
+      "How do applicant tracking systems read keywords, in plain words?",
+      "Suggest a resume summary that fits this job without stuffing keywords.",
+      "Which missing skills could I learn quickly, and which would take months?",
+      "Are any of my keywords too vague to count? How do I make them specific?",
+      "What should I say in a cover note about a skill gap?",
+      "Compare my last three comparisons: what keeps coming up as missing?",
+    ],
+  },
   routes: [
     { path: '', label: 'Compare', render: compareScreen },
     { path: 'history', label: 'History', render: historyScreen },

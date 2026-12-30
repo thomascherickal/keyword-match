@@ -22,7 +22,7 @@ Paste the job description and your resume, then press Compare. Open a skill to s
 
 ## Privacy and offline use
 
-Your resume never leaves your device. The app's security policy blocks outside connections, and it saves your resume only if you ask it to. There is no account, no tracking and no AI. After the first visit it works with no connection.
+Your resume never leaves your device. The app's security policy blocks every outside connection except the optional AI assistant's, and it saves your resume only if you ask it to. There is no account and no tracking. An optional AI assistant works only with your own OpenRouter key, and only what you ask it leaves the device. After the first visit it works with no connection.
 
 ## Install it
 
