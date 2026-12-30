@@ -22,6 +22,17 @@ export const app = {
   },
   labels: { skills: 'your skills', muted: 'switched-off terms', answers: 'answers', comparisons: 'comparisons' },
   sample,
+  explain: {
+    what: "Keyword Match compares a job description with your resume and shows which required and preferred skills are missing. It runs entirely on your device, so your resume is never uploaded. Saved comparisons build a picture of what employers in your field keep asking for.",
+    steps: [
+      "Open Compare and paste the job description, then your resume.",
+      "Press Compare. Required and preferred skills are split into found and missing.",
+      "Open a skill to see the lines behind it, and switch off a false match.",
+      "Save the comparison so it appears in History.",
+      "Open Skills to see which missing skills come up again and again across jobs.",
+    ],
+    preview: "history",
+  },
   ai: {
     queries: [
       "Which required skills from this job are missing from my resume?",

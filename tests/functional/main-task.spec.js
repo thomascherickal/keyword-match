@@ -9,7 +9,7 @@ async function tabTo(page, locator) {
 }
 
 test('paste, compare and save by keyboard, with no request made', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./#/');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForLoadState('networkidle');
   const requests = [];
