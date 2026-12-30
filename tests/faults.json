@@ -1,0 +1,15 @@
+[
+  ["src/rules/compare.js", "2 * rf + pf", "rf + pf"],
+  ["src/rules/compare.js", "+ 0.5", "+ 0"],
+  ["src/rules/compare.js", "|| entry.labels.has('general')", ""],
+  ["src/rules/match.js", "(?![A-Za-z0-9_&#+])", "(?![A-Za-z0-9_])"],
+  ["src/rules/match.js", "b.length - a.length", "a.length - b.length"],
+  ["src/rules/match.js", "if (/^\\s+to\\b/i.test(after)) return false;", ""],
+  ["src/rules/match.js", "CUES.test(line) || ", ""],
+  ["src/rules/match.js", "new RegExp(`(?<![A-Za-z0-9_&#+.])(?:${body})(?![A-Za-z0-9_&#+])`, flags)", "new RegExp(`(?:${body})`, flags)"],
+  ["src/rules/job.js", "section === 'skip' || ", ""],
+  ["src/rules/job.js", "PREFERRED.test(part) ? 'preferred' : ", ""],
+  ["src/rules/job.js", "(DENY.test(clause) && !/\\bnot only\\b/i.test(clause)) || ", ""],
+  ["src/rules/terms.js", "n > 1", "n > 0"],
+  ["src/rules/gaps.js", "new Set(c.asked)", "c.asked"]
+]
